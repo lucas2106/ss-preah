@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10283f" />
+    <meta name="description" content="Diário de bordo particular da SS PREAH." />
+    <title>SS PREAH — Diário de Bordo</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="SS PREAH início"
+        ><span class="brand-mark">⚓</span><span>SS <b>PREAH</b></span></a
+      >
+      <button id="installBtn" class="install-btn hidden">Instalar aplicativo</button>
+    </header>
+
+    <main>
+      <section id="inicio" class="page active">
+        <div class="hero" id="hero">
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <span class="eyebrow">DIÁRIO DE BORDO</span>
+            <h1>SS PREAH</h1>
+            <p>cada passeio, uma história. Cada momento, uma lembrança.</p>
+            <button class="primary-btn" data-go="passeios">＋ Registrar passeio</button>
+          </div>
+          <button class="cover-edit" id="changeCoverBtn" title="Trocar foto de capa">
+            📷 Trocar capa
+          </button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>🚤</span><small>Passeios registrados</small><strong id="statTrips">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>🔧</span><small>Manutenções</small><strong id="statMaintenance">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>⛽</span><small>Abastecimentos</small><strong id="statFuel">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>💰</span><small>Despesas registradas</small
+            ><strong id="statExpenses">R$ 0,00</strong>
+          </article>
+        </div>
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">VISÃO GERAL</span>
+              <h2>Bem-vindo a bordo</h2>
+            </div>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="galeria">
+              <span>📸</span><b>Meus momentos</b><small>Fotos e recordações</small>
+            </button>
+            <button class="quick-card" data-go="manutencao">
+              <span>🧰</span><b>Manutenção</b><small>Cuidados com a lancha</small>
+            </button>
+            <button class="quick-card" data-go="combustivel">
+              <span>⛽</span><b>Combustível</b><small>Abastecimentos</small>
+            </button>
+            <button class="quick-card" data-go="destinos">
+              <span>📍</span><b>Lugares favoritos</b><small>Destinos e paradas</small>
+            </button>
+          </div>
+        </section>
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">RECENTES</span>
+              <h2>Últimos passeios</h2>
+            </div>
+            <button class="text-btn" data-go="passeios">Ver todos</button>
+          </div>
+          <div id="recentTrips" class="record-list empty-state">
+            Seus passeios registrados aparecerão aqui.
+          </div>
+        </section>
+        <div class="notice">
+          🔒 Seus dados ficam salvos neste aparelho. Faça backups regularmente para não perder fotos
+          e registros.
+        </div>
+      </section>
+
+      <section id="passeios" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">MEMÓRIAS NO MAR</span>
+          <h1>Passeios</h1>
+          <p>Registre cada saída da SS PREAH.</p>
+        </div>
+        <form id="tripForm" class="form-card">
+          <h3>＋ Novo passeio</h3>
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label
+              >Nome do passeio<input name="title" required placeholder="Ex.: Domingo em família"
+            /></label>
+            <label>Data<input name="date" type="date" required /></label>
+            <label>Local de saída<input name="origin" placeholder="Marina, cidade..." /></label>
+            <label
+              >Destino<input name="destination" placeholder="Praia, ilha, restaurante..."
+            /></label>
+            <label>Horário de saída<input name="departure" type="time" /></label>
+            <label>Horário de retorno<input name="returnTime" type="time" /></label>
+            <label>Participantes<input name="people" placeholder="Quem foi?" /></label>
+            <label
+              >Horas navegadas<input
+                name="hours"
+                type="number"
+                min="0"
+                step="0.1"
+                placeholder="Ex.: 3.5"
+            /></label>
+          </div>
+          <label
+            >Como foi o passeio?<textarea
+              name="notes"
+              rows="3"
+              placeholder="Conte um pouco sobre o dia..."
+            ></textarea>
+          </label>
+          <label
+            >Fotos do passeio<input name="photos" type="file" accept="image/*" multiple
+          /></label>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Salvar passeio</button
+            ><button class="secondary-btn hidden" type="button" data-cancel="tripForm">
+              Cancelar edição
+            </button>
+          </div>
+        </form>
+        <div id="tripsList" class="record-list"></div>
+      </section>
+
+      <section id="manutencao" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">CUIDADOS COM A EMBARCAÇÃO</span>
+          <h1>Manutenção</h1>
+          <p>Histórico de serviços, revisões e responsáveis.</p>
+        </div>
+        <form id="maintenanceForm" class="form-card">
+          <h3>＋ Registrar manutenção</h3>
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label
+              >Serviço realizado<input name="title" required placeholder="Ex.: Troca de óleo"
+            /></label>
+            <label
+              >Categoria<select name="category">
+                <option>Preventiva</option>
+                <option>Corretiva</option>
+                <option>Motor</option>
+                <option>Elétrica</option>
+                <option>Limpeza</option>
+                <option>Outro</option>
+              </select></label
+            >
+            <label>Data<input name="date" type="date" required /></label>
+            <label
+              >Quem realizou?<input
+                name="responsible"
+                placeholder="Nome do profissional ou empresa"
+            /></label>
+            <label>Empresa / oficina<input name="company" placeholder="Opcional" /></label>
+            <label
+              >Valor (R$)<input name="value" type="number" min="0" step="0.01" placeholder="0,00"
+            /></label>
+            <label
+              >Horas do motor<input name="engineHours" type="number" min="0" step="0.1"
+            /></label>
+            <label>Próxima revisão<input name="nextDate" type="date" /></label>
+          </div>
+          <label>Descrição e peças utilizadas<textarea name="notes" rows="3"></textarea></label>
+          <label
+            >Comprovantes / fotos<input name="photos" type="file" accept="image/*" multiple
+          /></label>
+          <div class="form-actions">
+            <button class="primary-btn">Salvar manutenção</button
+            ><button class="secondary-btn hidden" type="button" data-cancel="maintenanceForm">
+              Cancelar edição
+            </button>
+          </div>
+        </form>
+        <div id="maintenanceList" class="record-list"></div>
+      </section>
+
+      <section id="combustivel" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">ABASTECIMENTOS</span>
+          <h1>Combustível</h1>
+          <p>Acompanhe litros, valores e horas do motor.</p>
+        </div>
+        <form id="fuelForm" class="form-card">
+          <h3>＋ Novo abastecimento</h3>
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label>Data<input name="date" type="date" required /></label>
+            <label>Litros<input name="liters" type="number" min="0" step="0.01" required /></label>
+            <label
+              >Preço por litro (R$)<input name="price" type="number" min="0" step="0.01"
+            /></label>
+            <label>Valor total (R$)<input name="total" type="number" min="0" step="0.01" /></label>
+            <label
+              >Local do abastecimento<input name="location" placeholder="Posto / marina"
+            /></label>
+            <label
+              >Horas do motor<input name="engineHours" type="number" min="0" step="0.1"
+            /></label>
+          </div>
+          <label>Observações<textarea name="notes" rows="2"></textarea></label>
+          <div class="form-actions">
+            <button class="primary-btn">Salvar abastecimento</button
+            ><button class="secondary-btn hidden" type="button" data-cancel="fuelForm">
+              Cancelar edição
+            </button>
+          </div>
+        </form>
+        <div id="fuelSummary" class="summary-strip"></div>
+        <div id="fuelList" class="record-list"></div>
+      </section>
+
+      <section id="financeiro" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">CONTROLE DA EMBARCAÇÃO</span>
+          <h1>Financeiro</h1>
+          <p>Organize os gastos relacionados à SS PREAH.</p>
+        </div>
+        <form id="expenseForm" class="form-card">
+          <h3>＋ Registrar despesa</h3>
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label
+              >Descrição<input name="title" required placeholder="Ex.: Limpeza da lancha"
+            /></label>
+            <label
+              >Categoria<select name="category">
+                <option>Combustível</option>
+                <option>Manutenção</option>
+                <option>Peças</option>
+                <option>Marina</option>
+                <option>Documentação</option>
+                <option>Limpeza</option>
+                <option>Alimentação</option>
+                <option>Outro</option>
+              </select></label
+            >
+            <label>Data<input name="date" type="date" required /></label>
+            <label
+              >Valor (R$)<input name="value" type="number" min="0" step="0.01" required
+            /></label>
+            <label>Quem recebeu / fornecedor<input name="supplier" placeholder="Opcional" /></label>
+          </div>
+          <label>Observações<textarea name="notes" rows="2"></textarea></label>
+          <div class="form-actions">
+            <button class="primary-btn">Salvar despesa</button
+            ><button class="secondary-btn hidden" type="button" data-cancel="expenseForm">
+              Cancelar edição
+            </button>
+          </div>
+        </form>
+        <div id="expenseSummary" class="summary-strip"></div>
+        <div id="expensesList" class="record-list"></div>
+      </section>
+
+      <section id="galeria" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">NOSSAS HISTÓRIAS</span>
+          <h1>Galeria</h1>
+          <p>Escolha fotos do celular e guarde os melhores momentos.</p>
+        </div>
+        <form id="photoForm" class="form-card">
+          <h3>＋ Adicionar momentos</h3>
+          <label
+            >Título do álbum / momento<input
+              name="title"
+              required
+              placeholder="Ex.: Pôr do sol de sábado"
+          /></label>
+          <label>Data<input name="date" type="date" /></label>
+          <label>Descrição<textarea name="notes" rows="2"></textarea></label>
+          <label
+            >Escolher fotos<input name="photos" type="file" accept="image/*" multiple required
+          /></label>
+          <button class="primary-btn">Salvar fotos</button>
+        </form>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </section>
+
+      <section id="gastronomia" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">SABORES A BORDO</span>
+          <h1>Gastronomia</h1>
+          <p>Churrascos, almoços, receitas e encontros.</p>
+        </div>
+        <form id="foodForm" class="form-card">
+          <h3>＋ Registrar refeição</h3>
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label
+              >Nome<input name="title" required placeholder="Ex.: Churrasco de domingo" /></label
+            ><label>Data<input name="date" type="date" required /></label
+            ><label>Participantes<input name="people" placeholder="Quem estava junto?" /></label>
+          </div>
+          <label
+            >O que teve?<textarea
+              name="notes"
+              rows="3"
+              placeholder="Comidas, receitas, histórias..."
+            ></textarea>
+          </label>
+          <label>Fotos<input name="photos" type="file" accept="image/*" multiple /></label>
+          <div class="form-actions">
+            <button class="primary-btn">Salvar momento</button
+            ><button class="secondary-btn hidden" type="button" data-cancel="foodForm">
+              Cancelar edição
+            </button>
+          </div>
+        </form>
+        <div id="foodList" class="record-list"></div>
+      </section>
+
+      <section id="destinos" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">LUGARES ESPECIAIS</span>
+          <h1>Destinos</h1>
+          <p>Salve praias, ilhas, marinas e lugares para voltar.</p>
+        </div>
+        <form id="destinationForm" class="form-card">
+          <h3>＋ Salvar lugar</h3>
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label>Nome do lugar<input name="title" required /></label
+            ><label
+              >Tipo<select name="category">
+                <option>Praia</option>
+                <option>Ilha</option>
+                <option>Marina</option>
+                <option>Restaurante</option>
+                <option>Ponto de parada</option>
+                <option>Quero conhecer</option>
+                <option>Outro</option>
+              </select></label
+            ><label>Cidade / região<input name="region" /></label
+            ><label
+              >Link do mapa (opcional)<input
+                name="map"
+                type="url"
+                placeholder="https://maps.google.com/..."
+            /></label>
+          </div>
+          <label>Observações<textarea name="notes" rows="2"></textarea></label>
+          <div class="form-actions">
+            <button class="primary-btn">Salvar lugar</button
+            ><button class="secondary-btn hidden" type="button" data-cancel="destinationForm">
+              Cancelar edição
+            </button>
+          </div>
+        </form>
+        <div id="destinationsList" class="record-list"></div>
+      </section>
+
+      <section id="checklist" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">ANTES DE SAIR</span>
+          <h1>Checklist</h1>
+          <p>
+            Uma lista de conferência para ajudar na preparação. Não substitui inspeções nem
+            orientações oficiais de segurança.
+          </p>
+        </div>
+        <div class="form-card">
+          <div class="section-heading">
+            <h3>Conferência pré-navegação</h3>
+            <button class="text-btn" id="resetChecklist">Limpar marcações</button>
+          </div>
+          <div id="checklistItems" class="checklist"></div>
+          <label
+            >Observações desta conferência<textarea
+              id="checkNotes"
+              rows="2"
+              placeholder="Anotações..."
+            ></textarea></label
+          ><button class="primary-btn" id="saveChecklist">Salvar conferência</button>
+        </div>
+        <div id="checkHistory" class="record-list"></div>
+      </section>
+
+      <section id="pessoas" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">COMPANHIA DE BORDO</span>
+          <h1>Pessoas</h1>
+          <p>Cadastre familiares e amigos que costumam participar.</p>
+        </div>
+        <form id="peopleForm" class="form-card">
+          <h3>＋ Nova pessoa</h3>
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label>Nome<input name="name" required /></label
+            ><label>Telefone (opcional)<input name="phone" type="tel" /></label>
+          </div>
+          <label>Observações<input name="notes" /></label>
+          <div class="form-actions">
+            <button class="primary-btn">Salvar pessoa</button
+            ><button class="secondary-btn hidden" type="button" data-cancel="peopleForm">
+              Cancelar edição
+            </button>
+          </div>
+        </form>
+        <div id="peopleList" class="record-list"></div>
+      </section>
+
+      <section id="embarcacao" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">DADOS PRINCIPAIS</span>
+          <h1>SS PREAH</h1>
+          <p>Informações e documentação da embarcação.</p>
+        </div>
+        <form id="boatForm" class="form-card">
+          <h3>Dados da lancha</h3>
+          <div class="form-grid">
+            <label>Nome<input name="name" value="SS PREAH" required /></label
+            ><label>Fabricante<input name="manufacturer" /></label
+            ><label>Modelo<input name="model" /></label
+            ><label>Ano<input name="year" type="number" /></label
+            ><label>Motor<input name="engine" /></label><label>Potência<input name="power" /></label
+            ><label>Capacidade de pessoas<input name="capacity" type="number" /></label
+            ><label>Identificação / inscrição<input name="registration" /></label>
+          </div>
+          <label>Observações<textarea name="notes" rows="3"></textarea></label
+          ><button class="primary-btn">Salvar dados</button>
+        </form>
+      </section>
+
+      <section id="backup" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">PROTEJA SUAS MEMÓRIAS</span>
+          <h1>Backup e ajustes</h1>
+          <p>Exporte os dados para guardar uma cópia e restaure quando necessário.</p>
+        </div>
+        <div class="form-card">
+          <h3>📦 Backup completo</h3>
+          <p>
+            O arquivo inclui registros e fotos salvas no aplicativo. Guarde-o em um local seguro,
+            como computador ou nuvem.
+          </p>
+          <button class="primary-btn" id="exportBackup">Exportar backup</button>
+          <hr />
+          <h3>♻️ Restaurar backup</h3>
+          <p>
+            A restauração substitui os dados atuais pelos dados do arquivo escolhido. Faça um backup
+            antes.
+          </p>
+          <label
+            >Selecionar arquivo JSON<input
+              id="importFile"
+              type="file"
+              accept="application/json" /></label
+          ><button class="secondary-btn" id="importBackup">Restaurar backup</button>
+        </div>
+        <div class="form-card">
+          <h3>Armazenamento</h3>
+          <p>
+            Os dados ficam neste navegador e neste aparelho. Não são sincronizados automaticamente
+            com outros celulares.
+          </p>
+          <button class="danger-btn" id="deleteAll">Apagar todos os dados</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-go="inicio"><span>⌂</span><small>Início</small></button>
+      <button class="nav-item" data-go="passeios"><span>🚤</span><small>Passeios</small></button>
+      <button class="nav-item" data-go="manutencao">
+        <span>🔧</span><small>Manutenção</small>
+      </button>
+      <button class="nav-item" data-go="galeria"><span>▧</span><small>Galeria</small></button>
+      <button class="nav-item" data-go="mais"><span>☰</span><small>Mais</small></button>
+    </nav>
+    <div id="moreMenu" class="more-menu hidden">
+      <button data-go="combustivel">⛽ Combustível</button
+      ><button data-go="financeiro">💰 Financeiro</button
+      ><button data-go="gastronomia">🍤 Gastronomia</button
+      ><button data-go="destinos">📍 Destinos</button
+      ><button data-go="checklist">✅ Checklist</button><button data-go="pessoas">👥 Pessoas</button
+      ><button data-go="embarcacao">⚓ Embarcação</button
+      ><button data-go="backup">💾 Backup e ajustes</button>
+    </div>
+    <input id="coverInput" type="file" accept="image/*" hidden />
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
