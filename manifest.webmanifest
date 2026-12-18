@@ -1,11 +1,14 @@
 {
-  "name": "SS PREAH — Diário de Bordo",
-  "short_name": "SS PREAH",
-  "description": "Diário de bordo particular da SS PREAH",
+  "id": "/ss-preah/",
+  "name": "Meu Barco",
+  "short_name": "Meu Barco",
+  "description": "Diário de bordo, serviços, manutenção e navegação.",
+  "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f6f8",
+  "orientation": "portrait",
+  "background_color": "#f4f7fa",
   "theme_color": "#10283f",
   "icons": [
     {
